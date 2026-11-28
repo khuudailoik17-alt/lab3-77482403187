@@ -28,8 +28,7 @@ lint:
 sim:
 	@mkdir -p sim
 	verilator --binary --timing --trace -Wno-fatal -j 0 --top-module $(TB_TOP) -Mdir sim/obj $(RTL) $(TB)
-	./sim/obj/V$(TOP)
-
+	./sim/obj/V$(TB_TOP)
 sim/$(TB_TOP).vvp: $(RTL) $(TB)
 	@mkdir -p sim
 	iverilog -g2012 -s $(TB_TOP) -o $@ $^
