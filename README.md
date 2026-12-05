@@ -1,4 +1,4 @@
-# Bộ nhân mul16 – Khuu Dai Loi - 77482403187
+# lab3 – Khuu Dai Loi - 77482403187
 
 Repo `lab3-<MSSV>`: Lab 3, sau đó dùng tiếp cho các lab bộ nhân. Đặc tả: `doc/dac-ta.md`.
 
