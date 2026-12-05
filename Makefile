@@ -10,7 +10,7 @@ TB    := $(wildcard tb/*.sv)
 A ?= 13
 B ?= 11
 
-.PHONY: help lint sim sim-icarus wave trace logs count
+.PHONY: help lint sim sim-icarus wave trace logs count clean
 
 help:
 	@echo "make lint        kiem tra RTL bang Verilator"
