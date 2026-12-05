@@ -11,3 +11,12 @@ Ket qua p = 143
 
 - mcand phai rong 2W = 8 bit (thay vi 4 bit) vi moi chu ky mcand dich trai 1 bit (den cnt=3 da dich sang bit thu 7), neu chi co 4 bit se bi tran va mat du lieu khi cong vao acc.
 - cnt chay tu 0 den 3 can 2 bit; voi W = 16 (chay tu 0 den 15) can 4 bit.
+## Doi chieu dang song 3 x 0x8001, W=16
+
+- Canh len nhan yeu cau (req_valid = req_ready = 1): 925 ns
+- Canh len lam resp_valid len 1: 1085 ns
+- So canh clock giua hai thoi diem tren: 16
+- Canh len nhan yeu cau ke tiep (phep nhan thu 7): 1105 ns
+- acc khi cnt = 0, cnt = 1, cnt = 15: 0x00000000, 0x00000003, 0x00000003
+- p khi resp_valid = 1: 0x00018003
+- Khop voi make trace tung chu ky? (co / khong): co
