@@ -14,12 +14,12 @@ module mul16 #(
     // phia yeu cau
     input  logic            req_valid,
     output logic             req_ready,
-    input  logic  [W:0]     a,
+    input  logic  [W-1:0]     a,
     input  logic  [W-1:0]   b,
     // phia ket qua
     output logic             resp_valid,
     input  logic            resp_ready,
-    output logic   [W-1:0]   p
+    output logic   [2*W-1:0]   p
 );
  localparam int CW   = (W > 1) ? $clog2(W) : 1; // so bit cua cnt
     localparam int LAST = W - 1;                   // gia tri cnt o vong cuoi
@@ -45,6 +45,20 @@ module mul16 #(
             DONE:    if (resp_ready)          state_next = IDLE;
             default:                          state_next = IDLE;
         endcase
+    end
+// Datapath
+    always_ff @(posedge clk) begin
+        if (state == IDLE && req_valid) begin
+            acc    <= '0;
+            mcand  <= {{W{1'b0}}, a};
+            mplier <= b;
+            cnt    <= '0;
+        end else if (state == CALC) begin
+            if (mplier[0]) acc <= acc + mcand;
+            mcand  <= mcand << 1;
+            mplier <= mplier >> 1;
+            cnt    <= cnt + 1'b1;
+        end
     end
     // ===== TAM THOI: gan hang so de bien dich duoc. Xoa o lab bo nhan. =====
     assign req_ready  = 1'b0;
